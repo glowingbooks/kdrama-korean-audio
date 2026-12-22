@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio · If You Met Your K-Drama Bias Tomorrow</title>
+<meta name="description" content="Scene-by-scene Korean audio companion for If You Met Your K-Drama Bias Tomorrow by Facely.">
+<meta name="theme-color" content="#FAF7F2">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --card: #FFFCF6;
+    --ink: #222327;
+    --ink-soft: #4A4643;
+    --muted: #8C8377;
+    --line: #E6DCCB;
+    --rose: #B76E79;
+    --rose-deep: #93505B;
+    --rose-soft: #F7E9E6;
+    --gold: #A67C37;
+    --gold-deep: #84601F;
+    --gold-soft: #F4EBD8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+    -webkit-text-size-adjust: 100%;
+    line-height: 1.5;
+  }
+  .hero {
+    background: linear-gradient(180deg, #FDF3EE 0%, #FAF7F2 100%);
+    border-bottom: 1px solid var(--line);
+    padding: 30px 20px 24px;
+    text-align: center;
+  }
+  .hero-inner { max-width: 560px; margin: 0 auto; }
+  .eyebrow {
+    font-family: "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold-deep);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto 14px; max-width: 180px; }
+  .ornament::before, .ornament::after { content: ""; height: 1px; flex: 1; background: #D9C9AE; }
+  .ornament i { width: 6px; height: 6px; background: var(--rose); transform: rotate(45deg); display: block; }
+  h1 {
+    font-size: 25px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .sub { margin: 0; font-style: italic; color: var(--rose-deep); font-size: 14px; }
+  .hint {
+    margin: 16px auto 0;
+    font-family: "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 18px 14px 40px; }
+  .scene-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .scene {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px 12px;
+    scroll-margin-top: 18px;
+    transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .scene.active {
+    border-color: var(--rose);
+    background: #FFF9F7;
+    box-shadow: 0 0 0 3px rgba(183, 110, 121, 0.15), 0 8px 22px rgba(147, 80, 91, 0.10);
+  }
+  .scene-head { margin-bottom: 10px; }
+  .badge {
+    display: inline-block;
+    font-family: "Helvetica Neue", Arial, "Apple SD Gothic Neo", sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--rose-deep);
+    background: var(--rose-soft);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  .scene.active .badge { background: var(--rose); color: #FFFFFF; }
+  .kr {
+    font-family: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+    font-size: 21px;
+    line-height: 1.35;
+    margin: 9px 0 2px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    color: var(--ink);
+  }
+  .en { margin: 0; font-style: italic; font-size: 14.5px; color: var(--rose-deep); }
+  .subtitle { margin: 3px 0 0; font-style: italic; font-size: 12.5px; color: var(--gold-deep); }
+  .loc {
+    margin: 6px 0 0;
+    font-family: "Helvetica Neue", Arial, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  audio {
+    display: block;
+    width: 100%;
+    height: 44px;
+    accent-color: var(--rose);
+    margin-top: 2px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+  footer .brand {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    font-weight: 700;
+    color: var(--gold-deep);
+    margin-bottom: 6px;
+  }
+  footer p { margin: 4px 0; }
+  @media (min-width: 600px) {
+    .hero { padding: 44px 24px 32px; }
+    h1 { font-size: 30px; }
+    .kr { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">AUDIO COMPANION</div>
+    <div class="ornament" aria-hidden="true"><i></i></div>
+    <h1>If You Met Your K-Drama Bias Tomorrow</h1>
+    <p class="sub">An Illustrated Guide to Korean Phrases for K-Drama Fans</p>
+    <p class="hint">Scan a QR code in the book — or tap a scene below.</p>
+  </div>
+</header>
+
+<main>
+  <ol class="scene-list">
+
+    <li class="scene" id="scene01">
+      <div class="scene-head">
+        <span class="badge">PROLOGUE · SCENE 01</span>
+        <h2 class="kr">우리 이제 말 놓을까요?</h2>
+        <p class="en">Can we be a little less formal?</p>
+        <p class="loc">비 오는 토요일 오후, 카페 · <span class="dur" data-sec="11.16">0:11</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene01.mp3" data-scene="scene01" aria-label="Scene 01 audio: 우리 이제 말 놓을까요?"></audio>
+    </li>
+
+    <li class="scene" id="scene02">
+      <div class="scene-head">
+        <span class="badge">SCENE 02</span>
+        <h2 class="kr">잠깐 시간 괜찮아요?</h2>
+        <p class="en">Do You Have a Minute?</p>
+        <p class="subtitle">How it all began</p>
+        <p class="loc">비 오는 창가 카페 · <span class="dur" data-sec="11.29">0:11</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene02.mp3" data-scene="scene02" aria-label="Scene 02 audio: 잠깐 시간 괜찮아요?"></audio>
+    </li>
+
+    <li class="scene" id="scene03">
+      <div class="scene-head">
+        <span class="badge">SCENE 03</span>
+        <h2 class="kr">오늘 좀 달라 보이네요.</h2>
+        <p class="en">You Look a Little Different Today</p>
+        <p class="loc">햇살 드는 카페 · <span class="dur" data-sec="10.87">0:11</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene03.mp3" data-scene="scene03" aria-label="Scene 03 audio: 오늘 좀 달라 보이네요."></audio>
+    </li>
+
+    <li class="scene" id="scene04">
+      <div class="scene-head">
+        <span class="badge">SCENE 04</span>
+        <h2 class="kr">밥은 먹었어요?</h2>
+        <p class="en">Have You Had Lunch Yet?</p>
+        <p class="loc">점심이 지난 카페 · <span class="dur" data-sec="11.12">0:11</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene04.mp3" data-scene="scene04" aria-label="Scene 04 audio: 밥은 먹었어요?"></audio>
+    </li>
+
+    <li class="scene" id="scene05">
+      <div class="scene-head">
+        <span class="badge">SCENE 05</span>
+        <h2 class="kr">너무 무리하지 마요.</h2>
+        <p class="en">Don't Push Yourself Too Hard</p>
+        <p class="loc">불이 거의 꺼진 사무실 · <span class="dur" data-sec="9.65">0:10</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene05.mp3" data-scene="scene05" aria-label="Scene 05 audio: 너무 무리하지 마요."></audio>
+    </li>
+
+    <li class="scene" id="scene06">
+      <div class="scene-head">
+        <span class="badge">SCENE 06</span>
+        <h2 class="kr">정류장까지 데려다줄게요.</h2>
+        <p class="en">I'll Walk You to the Bus Stop</p>
+        <p class="loc">해 질 녘, 정류장 가는 길 · <span class="dur" data-sec="8.19">0:08</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene06.mp3" data-scene="scene06" aria-label="Scene 06 audio: 정류장까지 데려다줄게요."></audio>
+    </li>
+
+    <li class="scene" id="scene07">
+      <div class="scene-head">
+        <span class="badge">SCENE 07</span>
+        <h2 class="kr">조심해서 들어가요.</h2>
+        <p class="en">Get Home Safe</p>
+        <p class="loc">버스가 도착한 정류장 · <span class="dur" data-sec="9.79">0:10</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene07.mp3" data-scene="scene07" aria-label="Scene 07 audio: 조심해서 들어가요."></audio>
+    </li>
+
+    <li class="scene" id="scene08">
+      <div class="scene-head">
+        <span class="badge">SCENE 08</span>
+        <h2 class="kr">괜찮아요. 제가 있잖아요.</h2>
+        <p class="en">It's Okay. I'm Here.</p>
+        <p class="loc">한강 벤치 · <span class="dur" data-sec="14.88">0:15</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene08.mp3" data-scene="scene08" aria-label="Scene 08 audio: 괜찮아요. 제가 있잖아요."></audio>
+    </li>
+
+    <li class="scene" id="scene09">
+      <div class="scene-head">
+        <span class="badge">SCENE 09</span>
+        <h2 class="kr">솔직히 말해도 돼요?</h2>
+        <p class="en">Can I Be Honest With You?</p>
+        <p class="loc">강이 내려다보이는 전망대 · <span class="dur" data-sec="17.23">0:17</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene09.mp3" data-scene="scene09" aria-label="Scene 09 audio: 솔직히 말해도 돼요?"></audio>
+    </li>
+
+    <li class="scene" id="scene10">
+      <div class="scene-head">
+        <span class="badge">SCENE 10</span>
+        <h2 class="kr">다음에 또 봐요. 꼭이요.</h2>
+        <p class="en">Let's Do This Again. For Sure.</p>
+        <p class="loc">금요일 저녁, 카페 앞 · <span class="dur" data-sec="9.40">0:09</span></p>
+      </div>
+      <audio controls preload="metadata" src="audio/scene10.mp3" data-scene="scene10" aria-label="Scene 10 audio: 다음에 또 봐요. 꼭이요."></audio>
+    </li>
+
+  </ol>
+
+  <footer>
+    <div class="brand">© FACELY</div>
+    <p>If You Met Your K-Drama Bias Tomorrow · Audio Companion</p>
+    <p>An unofficial fan guide. Characters, scenes, and dialogues are original creations inspired by classic K-drama moods.</p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var scenes = Array.prototype.slice.call(document.querySelectorAll('.scene'));
+    var audios = Array.prototype.slice.call(document.querySelectorAll('audio'));
+
+    function fmt(sec) {
+      if (!isFinite(sec) || sec <= 0) return '';
+      var s = Math.round(sec);
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }
+
+    audios.forEach(function (a) {
+      var holder = document.getElementById(a.getAttribute('data-scene'));
+      var durEl = holder ? holder.querySelector('.dur') : null;
+      a.addEventListener('loadedmetadata', function () {
+        if (durEl && isFinite(a.duration)) durEl.textContent = fmt(a.duration);
+      });
+      a.addEventListener('play', function () {
+        audios.forEach(function (o) { if (o !== a && !o.paused) o.pause(); });
+      });
+    });
+
+    function activate(scroll) {
+      var id = (location.hash || '').replace('#', '').toLowerCase();
+      var target = null;
+      scenes.forEach(function (c) {
+        var on = (c.id === id);
+        c.classList.toggle('active', on);
+        c.setAttribute('aria-current', on ? 'true' : 'false');
+        if (on) target = c;
+      });
+      if (target && scroll) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('hashchange', function () { activate(true); });
+    activate(true);
+  })();
+</script>
+</body>
+</html>
